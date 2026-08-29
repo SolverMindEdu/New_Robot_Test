@@ -47,7 +47,7 @@ public class ShooterSubsystem {
     }
     public double calculateTargetHood(double distance) {
         //y=\left(4.19646\times10^{-8}\right)x^{4}-0.0000118587x^{3}+0.00108356x^{2}-0.03823x+1.08398
-        return MathFunctions.clamp((4.19646 * Math.pow(10, 8)) * Math.pow(distance, 4) - 0.0000118587 * Math.pow(distance, 3) + 0.0010835 * Math.pow(distance, 2) - 0.03823 * distance + 1.08398, 0.35, 1);
+        return MathFunctions.clamp((4.19646 * Math.pow(10, -8)) * Math.pow(distance, 4) - 0.0000118587 * Math.pow(distance, 3) + 0.0010835612 * Math.pow(distance, 2) - 0.03823 * distance + 1.08398, 0.35, 1);
 
     }
     public void setOpenLoop(double power) {

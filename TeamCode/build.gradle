@@ -37,6 +37,13 @@ dependencies {
     implementation 'com.bylazar:telemetry:1.0.5'
 
     implementation "dev.frozenmilk.sinister:Sloth:0.2.4"
+
+    // Panels -> limelightproxy -> okhttp -> okio pulls kotlin-stdlib-jdk8:1.5.31.
+    // Kotlin 1.8 merged the jdk7/jdk8 stdlib artifacts into kotlin-stdlib itself, so that
+    // old shim collides with kotlin-stdlib 2.x and fails :TeamCode:checkDebugDuplicateClasses
+    // ("Duplicate class kotlin.collections.jdk8.CollectionsJDK8Kt ...").
+    // Pinning it to 2.x resolves to an empty shim, which removes the duplicates.
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.20"
 }
 
 repositories {
